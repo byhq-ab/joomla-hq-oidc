@@ -295,7 +295,7 @@ APIs (`CMSApplicationInterface`, `Joomla\Event\SubscriberInterface`,
   bug reports, questions and provider reports. Answered on a best-effort basis,
   with no guaranteed response time or SLA.
 - **Paid help** (installation, identity provider setup, support agreements
-  and customisation) is available from byHQ AB: <hello@byhq.se>.
+  and customisation): byHQ AB, <hello@byhq.se>.
 
 Please do not post client secrets, tokens or full debug logs in public issues.
 
