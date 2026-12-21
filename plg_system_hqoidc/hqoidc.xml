@@ -70,7 +70,7 @@
                     <option value="auto_create">PLG_SYSTEM_HQOIDC_OPT_PROV_AUTO_CREATE</option>
                 </field>
 
-                <field name="default_user_group" type="usergroup"
+                <field name="default_user_group" type="usergrouplist"
                        label="PLG_SYSTEM_HQOIDC_FIELD_DEFAULT_GROUP"
                        description="PLG_SYSTEM_HQOIDC_FIELD_DEFAULT_GROUP_DESC"
                        default="2"
