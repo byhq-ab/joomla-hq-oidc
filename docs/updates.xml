@@ -7,17 +7,17 @@
         <type>plugin</type>
         <folder>system</folder>
         <client>0</client>
-        <version>1.2.0</version>
-        <infourl title="OIDC byHQ on GitHub">https://github.com/byhq-ab/joomla-hq-oidc</infourl>
+        <version>1.2.1</version>
+        <infourl title="OIDC byHQ">https://oidc.byhq.ai</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/magnushasselquist/joomla-hq-oidc/releases/download/v1.2.0/plg_system_hqoidc-1.2.0.zip</downloadurl>
+            <downloadurl type="full" format="zip">https://github.com/byhq-ab/joomla-hq-oidc/releases/download/v1.2.1/plg_system_hqoidc-1.2.1.zip</downloadurl>
         </downloads>
-        <sha256>d8bfd750ebfd649827a5aac2a9d6ed91e1d1a2346bcbb5302c51603b41f1a0a0</sha256>
-        <sha512>b93bf05924c42a7588c55cfb95fd9e4c2e626fe563a6a196830ccf6f09362a84b2d969f459390c2b6a81dc9a69c2d7c25960fadd5fde4dcc5cc5511b140481ef</sha512>
+        <sha256>ee0e8d9ca31de5789204418d4b3703454379c6b686434ceff3272ec372dc21b8</sha256>
+        <sha512>1c729c97f2ab4bfe7a9d5b1a6167b4c5f0e52f7e8aa17a0b68d6aad704d08a16b81e3d148343ae7970ec9745618853e35c21f432ae62274a93ee1fba548d761c</sha512>
         <targetplatform name="joomla" version="(5|6)\.[0-9]+"/>
         <php_minimum>8.1</php_minimum>
         <maintainer>byHQ AB</maintainer>
-        <maintainerurl>https://github.com/byhq-ab/joomla-hq-oidc</maintainerurl>
+        <maintainerurl>https://oidc.byhq.ai</maintainerurl>
         <section>Plugins</section>
     </update>
 </updates>
