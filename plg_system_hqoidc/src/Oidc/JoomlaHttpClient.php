@@ -9,9 +9,8 @@ namespace Joomla\Plugin\System\HqOidc\Oidc;
 
 \defined('_JEXEC') or die;
 
-use Joomla\CMS\Version;
+use Joomla\CMS\Http\HttpFactory;
 use Joomla\Http\Http;
-use Joomla\Http\HttpFactory;
 
 final class JoomlaHttpClient implements HttpClientInterface
 {
@@ -23,12 +22,10 @@ final class JoomlaHttpClient implements HttpClientInterface
 
     public static function create(): self
     {
-        // Joomla\CMS\Http\HttpFactory::getHttp() is deprecated in Joomla 6.
-        // The framework factory works on 5 and 6; pass the same default
-        // user agent the CMS factory would have set.
-        return new self((new HttpFactory())->getHttp([
-            'userAgent' => (new Version())->getUserAgent('Joomla', true, false),
-        ]));
+        // Joomla\CMS\Http\HttpFactory is deprecated in Joomla 6 (removed in
+        // 8), but unlike Joomla\Http\HttpFactory its transports honour the
+        // site's global proxy settings. Keep it until Joomla 5 support ends.
+        return new self(HttpFactory::getHttp());
     }
 
     public function get(string $url, array $headers = []): HttpResponse

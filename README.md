@@ -295,11 +295,12 @@ once by hand, and it follows the new address from then on.
 ## Forward compatibility
 
 Joomla 6 requires the namespaced plugin pattern; we already use it. The
-update feed declares `<php_minimum>8.1</php_minimum>`, and the plugin only
-uses public APIs that are not deprecated in Joomla 6 (JED Checker's framework
-rule reports nothing) (`CMSApplicationInterface`, `Joomla\Event\SubscriberInterface`,
+update feed declares `<php_minimum>8.1</php_minimum>`. The plugin uses public
+APIs (`CMSApplicationInterface`, `Joomla\Event\SubscriberInterface`,
 `Joomla\Database\DatabaseInterface`, `Joomla\CMS\User\UserHelper`,
-`Joomla\CMS\User\User`).
+`Joomla\CMS\User\User`). The one deprecated in Joomla 6 is
+`Joomla\CMS\Http\HttpFactory` (removed in 8), kept because it honours the
+site's proxy settings; see [docs/jed.md](docs/jed.md).
 
 ## Support
 

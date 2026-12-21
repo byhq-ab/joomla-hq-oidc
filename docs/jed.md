@@ -61,14 +61,15 @@ not "passed"/"info", and exits 1 when any rule reports an error.
 
 ### Result for 1.2.1
 
-**0 errors**, 0 compatibility issues, 16 warnings that a JED editor reviews
-by hand:
+**0 errors**, 1 compatibility notice and 16 warnings that a JED editor
+reviews by hand:
 
 | Rule | Warnings | Why it is fine |
 | --- | --- | --- |
 | PH1 | 8 | "GPL compatible license was found" in `vendor/firebase/php-jwt/src/*.php`: BSD-3-Clause, the library's license (LICENSE shipped next to it). |
 | encoding | 7 | `base64_encode`/`base64_decode`: HTTP Basic auth to the token endpoint (`Client.php:81`), the PKCE code challenge, base64url (`Client.php:196`), the `return` URL parameter (`HqOidc.php:492`, decoded strictly and then checked by `isSafeReturnUrl()`), and JWT/JWK decoding in php-jwt. No code is decoded and executed. |
 | JAMSS | 1 | Pattern #17 in php-jwt `JWT.php:456`, the same base64url decoding of a JWT segment. |
+| Framework (compatibility) | 1 | `Joomla\CMS\Http\HttpFactory::getHttp()` in `JoomlaHttpClient.php` is deprecated in Joomla 6 and removed in 8. Kept on purpose: its transports use the site's global proxy settings (System > Global Configuration > Server > Proxy), the framework's `Joomla\Http\HttpFactory` does not on Joomla 5. Switch when Joomla 5 support ends. |
 
 ### What changed against 1.2.0
 
@@ -82,9 +83,7 @@ by hand:
   `vendor/autoload.php` on upgrade.
 - Framework, leftover file: `composer.lock` was in the zip. The package is now
   assembled from an explicit file list.
-- Framework, compatibility: `Joomla\CMS\Http\HttpFactory::getHttp()` is
-  deprecated in Joomla 6. Replaced by the framework's
-  `Joomla\Http\HttpFactory`, with the same default user agent.
+- Framework, compatibility: unchanged on purpose, see the table above.
 - JAMSS #21, 3 warnings: the log sanitiser's `/[\x00-\x1F\x7F]+/` looked like
   hex-encoded code. Now `/[[:cntrl:]]+/`, which matches the same characters.
 
