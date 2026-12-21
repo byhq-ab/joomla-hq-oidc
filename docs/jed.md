@@ -73,7 +73,7 @@ reviews by hand:
 
 ### What changed against 1.2.0
 
-1.2.0 had 16 errors and 15 warnings:
+1.2.0 had 16 errors, 1 compatibility notice and 16 warnings:
 
 - PH1, 16 errors: Composer's generated autoloader files (`vendor/autoload.php`,
   `vendor/composer/*`) and six php-jwt files had no license notice. Fixed by
