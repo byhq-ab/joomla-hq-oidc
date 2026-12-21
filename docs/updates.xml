@@ -12,8 +12,8 @@
         <downloads>
             <downloadurl type="full" format="zip">https://github.com/byhq-ab/joomla-hq-oidc/releases/download/v1.2.1/plg_system_hqoidc-1.2.1.zip</downloadurl>
         </downloads>
-        <sha256>79de4c446249b5a41e959a279f1b221e73b2c65d81deceec3374727d75650f15</sha256>
-        <sha512>d02db3b7fa4817ea20bfe50590bd26d828532b8f17aa0c45bd4fbe6ec132c912b0d9ea23ba6389251445ec952847c89f2b1d45ecd9f5feca355b13f3c7cb1197</sha512>
+        <sha256>ee0e8d9ca31de5789204418d4b3703454379c6b686434ceff3272ec372dc21b8</sha256>
+        <sha512>1c729c97f2ab4bfe7a9d5b1a6167b4c5f0e52f7e8aa17a0b68d6aad704d08a16b81e3d148343ae7970ec9745618853e35c21f432ae62274a93ee1fba548d761c</sha512>
         <targetplatform name="joomla" version="(5|6)\.[0-9]+"/>
         <php_minimum>8.1</php_minimum>
         <maintainer>byHQ AB</maintainer>
