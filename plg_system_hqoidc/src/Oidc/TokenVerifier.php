@@ -228,6 +228,6 @@ final class TokenVerifier
 
     private static function logSafe(string $value): string
     {
-        return substr(preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value) ?? '', 0, 200);
+        return substr(preg_replace('/[[:cntrl:]]+/', ' ', $value) ?? '', 0, 200);
     }
 }

@@ -6,8 +6,8 @@
     <copyright>(C) 2026 byHQ AB</copyright>
     <license>GPL-2.0-or-later</license>
     <authorEmail>hello@byhq.se</authorEmail>
-    <authorUrl>https://github.com/byhq-ab/joomla-hq-oidc</authorUrl>
-    <version>1.2.0</version>
+    <authorUrl>https://oidc.byhq.ai</authorUrl>
+    <version>1.2.1</version>
     <description>PLG_SYSTEM_HQOIDC_XML_DESCRIPTION</description>
     <namespace path="src">Joomla\Plugin\System\HqOidc</namespace>
     <scriptfile>script.php</scriptfile>

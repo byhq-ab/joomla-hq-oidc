@@ -19,11 +19,15 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(InstallerScriptInterface::class, new class () implements InstallerScriptInterface {
             /**
-             * Shipped by 1.0.x (jumbojett/openid-connect-php and its phpseclib
-             * dependency). Joomla's upgrade copies the new package over the old
-             * files but never removes what the new package no longer contains.
+             * Shipped by older versions: jumbojett/openid-connect-php and its
+             * phpseclib dependency (1.0.x), Composer's generated autoloader
+             * (up to 1.2.0). Joomla's upgrade copies the new package over the
+             * old files but never removes what the new package no longer
+             * contains.
              */
-            private const STALE_VENDOR_DIRS = ['jumbojett', 'paragonie', 'phpseclib'];
+            private const STALE_VENDOR_DIRS = ['jumbojett', 'paragonie', 'phpseclib', 'composer'];
+
+            private const STALE_VENDOR_FILES = ['autoload.php'];
 
             public function install(InstallerAdapter $adapter): bool
             {
@@ -66,6 +70,14 @@ return new class () implements ServiceProviderInterface {
                         Folder::delete($path);
                     } catch (\Throwable $e) {
                         Log::add('Could not remove stale ' . $path . ': ' . $e->getMessage(), Log::WARNING, 'plg_system_hqoidc');
+                    }
+                }
+
+                foreach (self::STALE_VENDOR_FILES as $file) {
+                    $path = $root . '/vendor/' . $file;
+
+                    if (is_file($path) && !@unlink($path)) {
+                        Log::add('Could not remove stale ' . $path, Log::WARNING, 'plg_system_hqoidc');
                     }
                 }
 

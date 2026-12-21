@@ -191,7 +191,16 @@ Requirements: PHP 8.1+, `php composer.phar` (one comes bundled at the repo root)
 
 The script reads the version from `plg_system_hqoidc/hqoidc.xml`,
 regenerates `vendor/` with `--no-dev --optimize-autoloader`, and zips up the
-installable plugin (stripping `tests/`, vendor `docs/`, dotfiles, etc.).
+installable plugin from an explicit file list: the manifest, `script.php`,
+`services/`, `src/`, `language/`, and from `vendor/` only firebase/php-jwt's
+`src/` and `LICENSE`. Composer's generated autoloader is not shipped; the
+plugin registers its own PSR-4 loader for `Firebase\JWT`
+(`HqOidc::ensureVendorAutoload()`). Files of php-jwt that lack a license
+notice get a BSD-3-Clause notice in the package, because JED Checker requires
+one in every PHP file.
+
+To check the zip the way the Joomla Extensions Directory does, run JED
+Checker on it with `tools/jedcheck.php`; see [docs/jed.md](docs/jed.md).
 
 ## Running the tests
 
@@ -216,16 +225,18 @@ The release process is fully manual — no CI yet. To cut version `x.y.z`:
    `v<x.y.z>` segment and the `-x.y.z.zip` filename must match the new tag).
 3. `./build.sh` → produces `dist/plg_system_hqoidc-x.y.z.zip` and prints its
    checksums.
-4. Paste the printed `<sha256>` and `<sha512>` into `docs/updates.xml`. Joomla
+4. Run JED Checker on the zip (`tools/jedcheck.php`, see
+   [docs/jed.md](docs/jed.md)): no errors.
+5. Paste the printed `<sha256>` and `<sha512>` into `docs/updates.xml`. Joomla
    verifies the downloaded zip against them and warns the admin when they are
    missing.
-5. Commit and push:
+6. Commit and push:
    ```sh
    git add plg_system_hqoidc/hqoidc.xml docs/updates.xml
    git commit -m "Release vx.y.z"
    git push
    ```
-6. Create the GitHub release with the zip attached:
+7. Create the GitHub release with the zip attached:
    ```sh
    gh release create vx.y.z dist/plg_system_hqoidc-x.y.z.zip \
        --title "vx.y.z" --notes "Release notes here"
@@ -283,9 +294,10 @@ once by hand, and it follows the new address from then on.
 
 ## Forward compatibility
 
-Joomla 6 requires the namespaced plugin pattern; we already use it. Manifest
-declares `<minimumPhp>8.1</minimumPhp>` and only uses public, non-deprecated
-APIs (`CMSApplicationInterface`, `Joomla\Event\SubscriberInterface`,
+Joomla 6 requires the namespaced plugin pattern; we already use it. The
+update feed declares `<php_minimum>8.1</php_minimum>`, and the plugin only
+uses public APIs that are not deprecated in Joomla 6 (JED Checker's framework
+rule reports nothing) (`CMSApplicationInterface`, `Joomla\Event\SubscriberInterface`,
 `Joomla\Database\DatabaseInterface`, `Joomla\CMS\User\UserHelper`,
 `Joomla\CMS\User\User`).
 
