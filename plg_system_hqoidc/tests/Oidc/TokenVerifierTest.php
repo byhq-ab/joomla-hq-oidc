@@ -41,7 +41,7 @@ final class TokenVerifierTest extends TestCase
             // Keycloak-style encryption key sharing nothing but the kty with the signing key.
             ['kty' => 'RSA', 'kid' => 'rsa-1', 'use' => 'enc', 'alg' => 'RSA-OAEP', 'n' => 'AA', 'e' => 'AQAB'],
             ['kty' => 'RSA', 'kid' => 'rsa-1', 'use' => 'sig', 'alg' => 'RS256', 'n' => self::b64url($rsaDetails['rsa']['n']), 'e' => self::b64url($rsaDetails['rsa']['e'])],
-            ['kty' => 'EC', 'kid' => 'ec-1', 'use' => 'sig', 'crv' => 'P-256', 'x' => self::b64url($ecDetails['ec']['x']), 'y' => self::b64url($ecDetails['ec']['y'])],
+            ['kty' => 'EC', 'kid' => 'ec-1', 'use' => 'sig', 'crv' => 'P-256', 'x' => self::b64url(str_pad($ecDetails['ec']['x'], 32, "\0", STR_PAD_LEFT)), 'y' => self::b64url(str_pad($ecDetails['ec']['y'], 32, "\0", STR_PAD_LEFT))],
         ]];
     }
 

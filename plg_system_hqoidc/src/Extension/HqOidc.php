@@ -54,6 +54,8 @@ final class HqOidc extends CMSPlugin implements SubscriberInterface
 
     protected $autoloadLanguage = true;
 
+    private static bool $jwtLoaderRegistered = false;
+
     /** ID token captured in onUserLogout, redirected with in onUserAfterLogout. */
     private ?string $pendingLogoutIdToken = null;
 
@@ -608,13 +610,35 @@ final class HqOidc extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        $autoload = __DIR__ . '/../../vendor/autoload.php';
+        // The package ships only firebase/php-jwt's sources, not Composer's
+        // generated autoloader, so register a PSR-4 loader for it here.
+        // Prepended, like Composer's, so our copy wins over another
+        // extension's for classes that are not loaded yet.
+        $base = \dirname(__DIR__, 2) . '/vendor/firebase/php-jwt/src/';
 
-        if (!is_file($autoload)) {
+        if (!is_file($base . 'JWT.php')) {
             throw new \RuntimeException('OIDC byHQ vendor/ is missing — reinstall the plugin package');
         }
 
-        require_once $autoload;
+        if (self::$jwtLoaderRegistered) {
+            return;
+        }
+
+        spl_autoload_register(static function (string $class) use ($base): void {
+            $prefix = 'Firebase\\JWT\\';
+
+            if (strncmp($class, $prefix, \strlen($prefix)) !== 0) {
+                return;
+            }
+
+            $file = $base . str_replace('\\', '/', substr($class, \strlen($prefix))) . '.php';
+
+            if (is_file($file)) {
+                require $file;
+            }
+        }, true, true);
+
+        self::$jwtLoaderRegistered = true;
     }
 
     /**
@@ -623,7 +647,7 @@ final class HqOidc extends CMSPlugin implements SubscriberInterface
      */
     private static function logSafe(string $value): string
     {
-        return substr(preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value) ?? '', 0, 200);
+        return substr(preg_replace('/[[:cntrl:]]+/', ' ', $value) ?? '', 0, 200);
     }
 
     private function log(string $message, int $priority = Log::INFO): void

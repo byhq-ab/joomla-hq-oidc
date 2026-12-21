@@ -22,6 +22,9 @@ final class JoomlaHttpClient implements HttpClientInterface
 
     public static function create(): self
     {
+        // Joomla\CMS\Http\HttpFactory is deprecated in Joomla 6 (removed in
+        // 8), but unlike Joomla\Http\HttpFactory its transports honour the
+        // site's global proxy settings. Keep it until Joomla 5 support ends.
         return new self(HttpFactory::getHttp());
     }
 
